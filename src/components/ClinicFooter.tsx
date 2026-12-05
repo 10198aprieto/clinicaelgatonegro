@@ -2,6 +2,7 @@ import { useState } from "react";
 import { MapPin, Phone } from "lucide-react";
 import { SocialLinks } from "@/components/SocialLinks";
 import logoAsset from "@/assets/logo-gato-negro.png.asset.json";
+import { publicAssetUrl } from "@/lib/assets";
 import {
   Dialog,
   DialogContent,
