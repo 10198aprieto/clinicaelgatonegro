@@ -3,6 +3,7 @@ import { Calendar, Menu, Phone, X } from "lucide-react";
 import logoAsset from "@/assets/logo-gato-negro.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { CLINIC_INFO } from "@/lib/clinic-data";
+import { publicAssetUrl } from "@/lib/assets";
 
 const NAV_ITEMS = [
   { label: "Inicio", href: "#inicio" },
