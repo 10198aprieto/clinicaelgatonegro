@@ -8,7 +8,6 @@ import { ClinicHeader } from "@/components/ClinicHeader";
 import { GoogleReviewsSection } from "@/components/GoogleReviewsSection";
 import { HeroSection } from "@/components/HeroSection";
 import { ServicesSection } from "@/components/ServicesSection";
-import { TipsSection } from "@/components/TipsSection";
 import { UrgencyAndContactSection } from "@/components/UrgencyAndContactSection";
 import { CLINIC_INFO } from "@/lib/clinic-data";
 import { getClinicGooglePlace } from "@/lib/google-places.functions";
@@ -94,7 +93,6 @@ function ClinicHomePage() {
         <AboutSection />
         <ServicesSection onSelectService={handleSelectService} />
         <GoogleReviewsSection placeData={placeData} />
-        <TipsSection />
         <AppointmentSection preselectedService={selectedService} phoneDisplay={phoneDisplay} />
         <UrgencyAndContactSection placeData={placeData} />
       </main>

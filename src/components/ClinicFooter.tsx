@@ -79,11 +79,6 @@ export function ClinicFooter({ address, phoneDisplay }: ClinicFooterProps) {
               </a>
             </li>
             <li>
-              <a href="#consejos" className="hover:text-cream hover:underline">
-                Consejos veterinarios
-              </a>
-            </li>
-            <li>
               <a href="#cita" className="hover:text-cream hover:underline">
                 Pedir cita
               </a>

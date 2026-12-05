@@ -1,9 +1,8 @@
-import { Cat, Heart, PawPrint, UserRound } from "lucide-react";
+import { Cat, Heart } from "lucide-react";
 import fachadaAsset from "@/assets/fachada-clinica.png.asset.json";
 import consultaFelinaImg from "@/assets/consulta-felina.jpg";
 import cuidadosPerroImg from "@/assets/cuidados-perro.jpg";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import { EDITABLE_TEAM_SLOTS } from "@/lib/clinic-data";
 
 export function AboutSection() {
   return (
@@ -83,47 +82,6 @@ export function AboutSection() {
           </ScrollReveal>
         </div>
 
-        <div className="mt-16 border-t border-border pt-14">
-          <ScrollReveal className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h3 className="font-display text-2xl font-bold text-foreground sm:text-3xl">
-                Nuestro equipo veterinario
-              </h3>
-              <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground">
-                Espacio preparado para presentar a los veterinarios y auxiliares de la clínica. Los
-                campos inferiores son provisionales y editables hasta confirmar los datos reales.
-              </p>
-            </div>
-            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
-              <PawPrint className="h-3.5 w-3.5" />
-              Contenido provisional editable
-            </span>
-          </ScrollReveal>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {EDITABLE_TEAM_SLOTS.map((slot, idx) => (
-              <ScrollReveal key={slot.id} delay={idx * 90}>
-                <article className="card-interactive h-full rounded-2xl border border-dashed border-primary/35 bg-card p-6">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-secondary text-primary">
-                    <UserRound className="h-8 w-8" />
-                  </div>
-                <p className="mt-4 text-xs font-medium uppercase tracking-wide text-primary">
-                  {slot.roleLabel}
-                </p>
-                <h4 className="mt-1 font-display text-lg font-semibold text-foreground">
-                  {slot.namePlaceholder}
-                </h4>
-                <p className="mt-1 text-sm font-medium text-muted-foreground">
-                  {slot.specialtyPlaceholder}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {slot.bioPlaceholder}
-                </p>
-                </article>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

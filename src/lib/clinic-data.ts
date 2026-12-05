@@ -12,14 +12,6 @@ export interface ClinicServiceItem {
     | "sparkles";
 }
 
-export interface TeamMemberSlot {
-  id: string;
-  roleLabel: string;
-  namePlaceholder: string;
-  specialtyPlaceholder: string;
-  bioPlaceholder: string;
-}
-
 export interface ClinicSocialLink {
   network: "instagram" | "facebook";
   name: string;
@@ -133,33 +125,6 @@ export const CLINIC_SERVICES: ClinicServiceItem[] = [
   },
 ];
 
-export const EDITABLE_TEAM_SLOTS: TeamMemberSlot[] = [
-  {
-    id: "vet-1",
-    roleLabel: "Veterinario/a titular · Dato editable",
-    namePlaceholder: "[Nombre y apellidos del/la veterinario/a]",
-    specialtyPlaceholder: "[Especialidad o área principal · Editable]",
-    bioPlaceholder:
-      "Espacio reservado para añadir la fotografía real, titulación y presentación confirmada por la clínica.",
-  },
-  {
-    id: "vet-2",
-    roleLabel: "Veterinario/a · Dato editable",
-    namePlaceholder: "[Nombre y apellidos del/la profesional]",
-    specialtyPlaceholder: "[Área de atención clínica · Editable]",
-    bioPlaceholder:
-      "Sustituir este bloque provisional con la información y fotografía verificadas del equipo.",
-  },
-  {
-    id: "aux-1",
-    roleLabel: "Auxiliar técnico veterinario / Peluquería · Dato editable",
-    namePlaceholder: "[Nombre y apellidos del/la auxiliar]",
-    specialtyPlaceholder: "[Atención en clínica y cuidados · Editable]",
-    bioPlaceholder:
-      "Espacio preparado para presentar al personal auxiliar y de peluquería cuando la clínica confirme sus datos.",
-  },
-];
-
 export type LegalDocKey = "privacidad" | "cookies" | "aviso";
 
 export const LEGAL_TEXTS: Record<LegalDocKey, { title: string; paragraphs: string[] }> = {
@@ -174,7 +139,7 @@ export const LEGAL_TEXTS: Record<LegalDocKey, { title: string; paragraphs: strin
   cookies: {
     title: "Política de cookies",
     paragraphs: [
-      "Este sitio web utiliza únicamente almacenamiento técnico necesario en tu navegador para recordar los artículos editados en el panel de consejos y ofrecer una correcta visualización del mapa interactivo de Google Maps.",
+      "Este sitio web utiliza únicamente almacenamiento técnico necesario en tu navegador para ofrecer una correcta visualización del mapa interactivo de Google Maps.",
       "No se instalan cookies publicitarias ni de seguimiento sin tu consentimiento previo. [Actualizar esta política si en el futuro se añaden herramientas de analítica].",
     ],
   },
