@@ -5,3 +5,4 @@ const LOVABLE_ASSET_ORIGIN = "https://clinicaelgatonegro.lovable.app";
 export function publicAssetUrl(url: string) {
   if (!url.startsWith("/__l5e/")) return url;
   return `${LOVABLE_ASSET_ORIGIN}${url}`;
+}

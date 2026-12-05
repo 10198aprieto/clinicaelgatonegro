@@ -11,7 +11,6 @@ import { ServicesSection } from "@/components/ServicesSection";
 import { UrgencyAndContactSection, UrgencySection } from "@/components/UrgencyAndContactSection";
 import { CLINIC_INFO } from "@/lib/clinic-data";
 import { getClinicGooglePlace } from "@/lib/google-places.functions";
-import { publicAssetUrl } from "@/lib/assets";
 
 const clinicGooglePlaceQueryOptions = queryOptions({
   queryKey: ["clinic-google-place", CLINIC_INFO.placeId],

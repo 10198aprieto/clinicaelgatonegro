@@ -3,6 +3,7 @@ import fachadaAsset from "@/assets/fachada-clinica.png.asset.json";
 import consultaFelinaImg from "@/assets/consulta-felina.jpg";
 import cuidadosPerroImg from "@/assets/cuidados-perro.jpg";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { publicAssetUrl } from "@/lib/assets";
 
 export function AboutSection() {
   return (
