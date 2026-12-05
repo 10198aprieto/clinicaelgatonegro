@@ -56,7 +56,7 @@ export function AboutSection() {
             <figure className="group overflow-hidden rounded-2xl border border-border bg-card shadow-xs sm:col-span-2">
               <div className="overflow-hidden">
                 <img
-                  src={fachadaAsset.url}
+                  src={publicAssetUrl(fachadaAsset.url)}
                   alt="Fachada real de Clínica Veterinaria El Gato Negro en Arroyo de la Encomienda"
                   className="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-64"
                 />
