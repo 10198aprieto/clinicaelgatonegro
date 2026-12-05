@@ -32,7 +32,7 @@ export function ClinicHeader() {
       <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:px-6 lg:flex lg:justify-between">
         <a href="#inicio" className="group flex min-w-0 items-center gap-3">
           <img
-            src={logoAsset.url}
+            src={publicAssetUrl(logoAsset.url)}
             alt="Logotipo Clínica Veterinaria El Gato Negro"
             className="h-11 w-11 shrink-0 rounded-full bg-card object-contain ring-1 ring-border transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12"
           />
