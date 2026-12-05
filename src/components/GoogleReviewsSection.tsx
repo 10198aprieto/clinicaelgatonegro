@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ExternalLink, MessageSquareQuote, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import type { GooglePlaceDetails } from "@/lib/google-places.functions";
 
 interface GoogleReviewsSectionProps {
@@ -36,7 +37,7 @@ export function GoogleReviewsSection({ placeData }: GoogleReviewsSectionProps) {
   return (
     <section id="resenas" className="bg-background py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <ScrollReveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
             <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               Opiniones reales en Google
@@ -71,19 +72,17 @@ export function GoogleReviewsSection({ placeData }: GoogleReviewsSectionProps) {
               </a>
             </Button>
           </div>
-        </div>
+        </ScrollReveal>
 
         {hasReviews ? (
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {placeData.reviews.map((review) => {
+            {placeData.reviews.map((review, idx) => {
               const isLong = review.text.length > 260;
               const isExpanded = Boolean(expandedIds[review.id]);
               return (
-                <article
-                  key={review.id}
-                  className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-2xs"
-                >
-                  <div>
+                <ScrollReveal key={review.id} delay={(idx % 3) * 85}>
+                  <article className="card-interactive flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-2xs">
+                    <div>
                     <div className="flex items-center justify-between gap-2">
                       <StarRow rating={review.rating} />
                       {review.relativeTime && (
@@ -130,7 +129,8 @@ export function GoogleReviewsSection({ placeData }: GoogleReviewsSectionProps) {
                     <p className="text-xs text-muted-foreground">Reseña en Google</p>
                   </div>
                 </div>
-                </article>
+                  </article>
+                </ScrollReveal>
               );
             })}
           </div>

@@ -3,6 +3,7 @@ import { CalendarCheck, CheckCircle2, MessageCircle, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { Textarea } from "@/components/ui/textarea";
 import {
   validateAppointmentRequest,
@@ -58,7 +59,7 @@ export function AppointmentSection({ preselectedService, phoneDisplay }: Appoint
   return (
     <section id="cita" className="bg-background py-16 sm:py-24">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+        <ScrollReveal direction="left" className="lg:col-span-5">
           <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Solicita tu cita veterinaria
           </h2>
@@ -90,9 +91,13 @@ export function AppointmentSection({ preselectedService, phoneDisplay }: Appoint
               </Button>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
 
-        <div className="rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-8 lg:col-span-7">
+        <ScrollReveal
+          direction="right"
+          delay={90}
+          className="rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-8 lg:col-span-7"
+        >
           {submittedRequest ? (
             <div className="space-y-4 py-4">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-primary">
@@ -237,7 +242,11 @@ export function AppointmentSection({ preselectedService, phoneDisplay }: Appoint
               </div>
 
               <div className="sm:col-span-2">
-                <Button type="submit" size="lg" className="w-full">
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="w-full transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
+                >
                   <CalendarCheck className="h-4 w-4" />
                   Enviar solicitud de cita
                 </Button>
@@ -247,7 +256,7 @@ export function AppointmentSection({ preselectedService, phoneDisplay }: Appoint
               </div>
             </form>
           )}
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

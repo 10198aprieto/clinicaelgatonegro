@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Calendar, Menu, Phone, X } from "lucide-react";
 import logoAsset from "@/assets/logo-gato-negro.png.asset.json";
 import { Button } from "@/components/ui/button";
@@ -14,15 +14,27 @@ const NAV_ITEMS = [
 
 export function ClinicHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    function onScroll() {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - window.innerHeight;
+      setScrollProgress(scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-md">
       <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:px-6 lg:flex lg:justify-between">
-        <a href="#inicio" className="flex min-w-0 items-center gap-3">
+        <a href="#inicio" className="group flex min-w-0 items-center gap-3">
           <img
             src={logoAsset.url}
             alt="Logotipo Clínica Veterinaria El Gato Negro"
-            className="h-11 w-11 shrink-0 rounded-full bg-card object-contain ring-1 ring-border sm:h-12 sm:w-12"
+            className="h-11 w-11 shrink-0 rounded-full bg-card object-contain ring-1 ring-border transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12"
           />
           <div className="min-w-0">
             <span className="block truncate font-display text-sm font-semibold tracking-tight text-foreground sm:text-base">
@@ -39,7 +51,7 @@ export function ClinicHeader() {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-foreground/85 transition-colors hover:text-primary"
+              className="nav-link-animated text-sm font-medium text-foreground/85 transition-colors hover:text-primary"
             >
               {item.label}
             </a>
@@ -47,7 +59,11 @@ export function ClinicHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <Button asChild size="sm" className="hidden sm:inline-flex">
+          <Button
+            asChild
+            size="sm"
+            className="hidden transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 sm:inline-flex"
+          >
             <a href="#cita">
               <Calendar className="h-4 w-4" />
               Pedir cita
@@ -95,6 +111,12 @@ export function ClinicHeader() {
           </div>
         </div>
       )}
+      <div className="h-[2px] w-full bg-transparent" aria-hidden="true">
+        <div
+          className="h-full bg-primary transition-[width] duration-150 ease-out"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
     </header>
   );
 }

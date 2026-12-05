@@ -1,5 +1,6 @@
 import { AlertTriangle, Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { CLINIC_INFO } from "@/lib/clinic-data";
 import type { GooglePlaceDetails } from "@/lib/google-places.functions";
 
@@ -17,9 +18,12 @@ export function UrgencyAndContactSection({ placeData }: UrgencyAndContactSection
   return (
     <>
       <section aria-labelledby="urgencias-heading" className="bg-forest py-12 text-forest-foreground">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+        <ScrollReveal
+          direction="scale"
+          className="mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between"
+        >
           <div className="flex items-start gap-4">
-            <div className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-forest-foreground/15">
+            <div className="pulse-soft mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-forest-foreground/15">
               <AlertTriangle className="h-6 w-6 text-cream" />
             </div>
             <div className="max-w-2xl">
@@ -37,29 +41,37 @@ export function UrgencyAndContactSection({ placeData }: UrgencyAndContactSection
           </div>
 
           <div className="shrink-0">
-            <Button asChild variant="hero" size="lg">
+            <Button
+              asChild
+              variant="hero"
+              size="lg"
+              className="transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
+            >
               <a href={phoneHref}>
                 <Phone className="h-4 w-4" />
                 Consultar urgencia: {phoneDisplay}
               </a>
             </Button>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       <section id="contacto" className="bg-sage-soft/65 py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="max-w-2xl">
+          <ScrollReveal className="max-w-2xl">
             <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               Contacto y ubicación
             </h2>
             <p className="mt-2.5 text-base text-muted-foreground">
               Encuéntranos fácilmente en Arroyo de la Encomienda, Valladolid.
             </p>
-          </div>
+          </ScrollReveal>
 
           <div className="mt-10 grid gap-8 lg:grid-cols-12">
-            <div className="space-y-5 rounded-2xl border border-border bg-card p-6 sm:p-8 lg:col-span-5">
+            <ScrollReveal
+              direction="left"
+              className="space-y-5 rounded-2xl border border-border bg-card p-6 sm:p-8 lg:col-span-5"
+            >
               <div className="flex items-start gap-3.5">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                 <div>
@@ -137,9 +149,13 @@ export function UrgencyAndContactSection({ placeData }: UrgencyAndContactSection
                   </a>
                 </Button>
               </div>
-            </div>
+            </ScrollReveal>
 
-            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs lg:col-span-7">
+            <ScrollReveal
+              direction="right"
+              delay={100}
+              className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs lg:col-span-7"
+            >
               <iframe
                 title="Ubicación de Clínica Veterinaria El Gato Negro en Google Maps"
                 src={CLINIC_INFO.mapsEmbedUrl}
@@ -147,7 +163,7 @@ export function UrgencyAndContactSection({ placeData }: UrgencyAndContactSection
                 referrerPolicy="no-referrer-when-downgrade"
                 className="h-[380px] w-full border-0 lg:h-full lg:min-h-[430px]"
               />
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>

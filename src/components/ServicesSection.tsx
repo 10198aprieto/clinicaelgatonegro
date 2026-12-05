@@ -9,6 +9,7 @@ import {
   Stethoscope,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { CLINIC_SERVICES, type ClinicServiceItem } from "@/lib/clinic-data";
 
 const SERVICE_ICONS: Record<ClinicServiceItem["iconName"], typeof Stethoscope> = {
@@ -29,7 +30,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
   return (
     <section id="servicios" className="bg-sage-soft/75 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="max-w-2xl">
+        <ScrollReveal className="max-w-2xl">
           <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Servicios veterinarios
           </h2>
@@ -37,41 +38,40 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
             Atención integral para el cuidado de perros y gatos en Arroyo de la Encomienda. Consulta
             disponibilidad o solicita cita para el servicio que necesites.
           </p>
-        </div>
+        </ScrollReveal>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {CLINIC_SERVICES.map((service) => {
+          {CLINIC_SERVICES.map((service, idx) => {
             const Icon = SERVICE_ICONS[service.iconName];
             return (
-              <article
-                key={service.id}
-                className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
-              >
-                <div>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                    <Icon className="h-6 w-6" />
+              <ScrollReveal key={service.id} delay={(idx % 3) * 80}>
+                <article className="card-interactive group flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 hover:border-primary/40">
+                  <div>
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary transition-all duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground">
+                      <Icon className="h-6 w-6" />
+                    </div>
+                    <h3 className="mt-5 font-display text-lg font-semibold text-foreground">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {service.description}
+                    </p>
                   </div>
-                  <h3 className="mt-5 font-display text-lg font-semibold text-foreground">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {service.description}
-                  </p>
-                </div>
 
-                <div className="mt-6">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => onSelectService(service.title)}
-                    className="w-full justify-between"
-                  >
-                    Solicitar información o cita
-                    <ArrowRight className="h-4 w-4" />
-                  </Button>
-                </div>
-              </article>
+                  <div className="mt-6">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => onSelectService(service.title)}
+                      className="w-full justify-between"
+                    >
+                      Solicitar información o cita
+                      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                    </Button>
+                  </div>
+                </article>
+              </ScrollReveal>
             );
           })}
         </div>

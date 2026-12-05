@@ -1,6 +1,7 @@
 import { ArrowRight, Calendar, HeartHandshake, PawPrint, ShieldCheck, Stethoscope } from "lucide-react";
 import heroVetImg from "@/assets/hero-veterinario.jpg";
 import { Button } from "@/components/ui/button";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { CLINIC_ADVANTAGES } from "@/lib/clinic-data";
 
 const ADVANTAGE_ICONS = [HeartHandshake, Stethoscope, ShieldCheck] as const;
@@ -33,16 +34,26 @@ export function HeroSection() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button asChild variant="hero" size="lg">
+              <Button
+                asChild
+                variant="hero"
+                size="lg"
+                className="transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
+              >
                 <a href="#cita">
                   <Calendar className="h-4 w-4" />
                   Pedir cita
                 </a>
               </Button>
-              <Button asChild variant="heroOutline" size="lg">
+              <Button
+                asChild
+                variant="heroOutline"
+                size="lg"
+                className="group transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
+              >
                 <a href="#servicios">
                   Conoce nuestros servicios
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </a>
               </Button>
             </div>
@@ -55,19 +66,21 @@ export function HeroSection() {
           {CLINIC_ADVANTAGES.map((item, idx) => {
             const Icon = ADVANTAGE_ICONS[idx] ?? PawPrint;
             return (
-              <div key={item.title} className="flex items-start gap-3.5">
-                <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <Icon className="h-5 w-5" />
+              <ScrollReveal key={item.title} delay={idx * 90}>
+                <div className="group flex items-start gap-3.5">
+                  <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h2 className="font-display text-base font-semibold text-foreground">
+                      {item.title}
+                    </h2>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                      {item.description}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h2 className="font-display text-base font-semibold text-foreground">
-                    {item.title}
-                  </h2>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
+              </ScrollReveal>
             );
           })}
         </div>

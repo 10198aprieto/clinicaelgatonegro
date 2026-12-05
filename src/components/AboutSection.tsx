@@ -2,6 +2,7 @@ import { Cat, Heart, PawPrint, UserRound } from "lucide-react";
 import fachadaAsset from "@/assets/fachada-clinica.png.asset.json";
 import consultaFelinaImg from "@/assets/consulta-felina.jpg";
 import cuidadosPerroImg from "@/assets/cuidados-perro.jpg";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { EDITABLE_TEAM_SLOTS } from "@/lib/clinic-data";
 
 export function AboutSection() {
@@ -9,7 +10,7 @@ export function AboutSection() {
     <section id="nosotros" className="bg-background py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <ScrollReveal direction="left" className="lg:col-span-6">
             <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               Una clínica cercana comprometida con el bienestar animal
             </h2>
@@ -26,7 +27,7 @@ export function AboutSection() {
             </p>
 
             <div className="mt-7 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-border bg-sage-soft/70 p-4">
+              <div className="card-interactive rounded-xl border border-border bg-sage-soft/70 p-4">
                 <div className="flex items-center gap-2 text-primary">
                   <Cat className="h-5 w-5" />
                   <h3 className="font-display text-sm font-semibold text-foreground">
@@ -38,7 +39,7 @@ export function AboutSection() {
                   consulta.
                 </p>
               </div>
-              <div className="rounded-xl border border-border bg-cream/80 p-4">
+              <div className="card-interactive rounded-xl border border-border bg-cream/80 p-4">
                 <div className="flex items-center gap-2 text-primary">
                   <Heart className="h-5 w-5" />
                   <h3 className="font-display text-sm font-semibold text-foreground">
@@ -50,34 +51,40 @@ export function AboutSection() {
                 </p>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
-            <figure className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs sm:col-span-2">
-              <img
-                src={fachadaAsset.url}
-                alt="Fachada real de Clínica Veterinaria El Gato Negro en Arroyo de la Encomienda"
-                className="h-60 w-full object-cover sm:h-64"
-              />
+          <ScrollReveal direction="right" delay={100} className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
+            <figure className="group overflow-hidden rounded-2xl border border-border bg-card shadow-xs sm:col-span-2">
+              <div className="overflow-hidden">
+                <img
+                  src={fachadaAsset.url}
+                  alt="Fachada real de Clínica Veterinaria El Gato Negro en Arroyo de la Encomienda"
+                  className="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-64"
+                />
+              </div>
               <figcaption className="px-4 py-2.5 text-xs text-muted-foreground">
                 Fachada de Clínica Veterinaria El Gato Negro · C. de Hernando de Soto, 13
               </figcaption>
             </figure>
-            <img
-              src={consultaFelinaImg}
-              alt="Atención veterinaria tranquila para gatos"
-              className="h-44 w-full rounded-2xl border border-border object-cover"
-            />
-            <img
-              src={cuidadosPerroImg}
-              alt="Revisión veterinaria cercana para perros"
-              className="h-44 w-full rounded-2xl border border-border object-cover"
-            />
-          </div>
+            <div className="group overflow-hidden rounded-2xl border border-border">
+              <img
+                src={consultaFelinaImg}
+                alt="Atención veterinaria tranquila para gatos"
+                className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div className="group overflow-hidden rounded-2xl border border-border">
+              <img
+                src={cuidadosPerroImg}
+                alt="Revisión veterinaria cercana para perros"
+                className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+          </ScrollReveal>
         </div>
 
         <div className="mt-16 border-t border-border pt-14">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <ScrollReveal className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h3 className="font-display text-2xl font-bold text-foreground sm:text-3xl">
                 Nuestro equipo veterinario
@@ -91,17 +98,15 @@ export function AboutSection() {
               <PawPrint className="h-3.5 w-3.5" />
               Contenido provisional editable
             </span>
-          </div>
+          </ScrollReveal>
 
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {EDITABLE_TEAM_SLOTS.map((slot) => (
-              <article
-                key={slot.id}
-                className="rounded-2xl border border-dashed border-primary/35 bg-card p-6 transition-shadow hover:shadow-sm"
-              >
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-secondary text-primary">
-                  <UserRound className="h-8 w-8" />
-                </div>
+            {EDITABLE_TEAM_SLOTS.map((slot, idx) => (
+              <ScrollReveal key={slot.id} delay={idx * 90}>
+                <article className="card-interactive h-full rounded-2xl border border-dashed border-primary/35 bg-card p-6">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-secondary text-primary">
+                    <UserRound className="h-8 w-8" />
+                  </div>
                 <p className="mt-4 text-xs font-medium uppercase tracking-wide text-primary">
                   {slot.roleLabel}
                 </p>
@@ -114,7 +119,8 @@ export function AboutSection() {
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   {slot.bioPlaceholder}
                 </p>
-              </article>
+                </article>
+              </ScrollReveal>
             ))}
           </div>
         </div>

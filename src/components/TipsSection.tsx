@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { BookOpen, Pencil, Plus, Settings2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import {
   Dialog,
   DialogContent,
@@ -123,7 +124,7 @@ export function TipsSection() {
   return (
     <section id="consejos" className="bg-cream py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <ScrollReveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
             <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               Consejos veterinarios
@@ -137,7 +138,7 @@ export function TipsSection() {
             <Settings2 className="h-4 w-4" />
             Gestionar artículos
           </Button>
-        </div>
+        </ScrollReveal>
 
         <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Categorías de consejos">
           {(["Todas", ...ARTICLE_CATEGORIES] as FilterCategory[]).map((cat) => (
@@ -149,8 +150,8 @@ export function TipsSection() {
               onClick={() => setSelectedCategory(cat)}
               className={
                 selectedCategory === cat
-                  ? "rounded-full bg-primary px-4 py-1.5 text-xs font-medium text-primary-foreground transition-colors"
-                  : "rounded-full border border-border bg-card px-4 py-1.5 text-xs font-medium text-foreground/80 transition-colors hover:bg-secondary"
+                  ? "cursor-pointer rounded-full bg-primary px-4 py-1.5 text-xs font-medium text-primary-foreground shadow-xs transition-all duration-200"
+                  : "cursor-pointer rounded-full border border-border bg-card px-4 py-1.5 text-xs font-medium text-foreground/80 transition-all duration-200 hover:-translate-y-0.5 hover:bg-secondary"
               }
             >
               {cat}
@@ -165,16 +166,16 @@ export function TipsSection() {
           </p>
         ) : (
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {visibleArticles.map((article) => (
-              <article
-                key={article.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-md"
-              >
-                <img
-                  src={ARTICLE_IMAGE_MAP[article.imageKey]}
-                  alt={article.title}
-                  className="h-44 w-full object-cover"
-                />
+            {visibleArticles.map((article, idx) => (
+              <ScrollReveal key={article.id} delay={(idx % 3) * 80}>
+                <article className="card-interactive group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">
+                  <div className="overflow-hidden">
+                    <img
+                      src={ARTICLE_IMAGE_MAP[article.imageKey]}
+                      alt={article.title}
+                      className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
                     <div className="flex items-center justify-between gap-2 text-xs">
@@ -203,7 +204,8 @@ export function TipsSection() {
                     </Button>
                   </div>
                 </div>
-              </article>
+                </article>
+              </ScrollReveal>
             ))}
           </div>
         )}
