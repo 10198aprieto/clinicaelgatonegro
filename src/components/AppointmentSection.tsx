@@ -80,7 +80,7 @@ export function AppointmentSection({ preselectedService, phoneDisplay }: Appoint
               <Button asChild size="sm">
                 <a href={CLINIC_INFO.phoneHref}>
                   <Phone className="h-4 w-4" />
-                  Llamar ({phoneDisplay})
+                  Llamar 983 64 01 07
                 </a>
               </Button>
               <Button asChild variant="outline" size="sm">

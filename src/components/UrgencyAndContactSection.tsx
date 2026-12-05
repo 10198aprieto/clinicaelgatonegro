@@ -50,7 +50,7 @@ export function UrgencyAndContactSection({ placeData }: UrgencyAndContactSection
             >
               <a href={phoneHref}>
                 <Phone className="h-4 w-4" />
-                Consultar urgencia: {phoneDisplay}
+                Consultar urgencia: 611 50 05 23
               </a>
             </Button>
           </div>
@@ -77,7 +77,7 @@ export function UrgencyAndContactSection({ placeData }: UrgencyAndContactSection
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                 <div>
                   <h3 className="font-display text-sm font-semibold text-foreground">Dirección</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{address}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">Calle Hernando de Soto, 13, 47195 Arroyo de la Encomienda, Valladolid, España</p>
                 </div>
               </div>
 
