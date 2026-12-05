@@ -30,7 +30,7 @@ export function ClinicFooter({ phoneDisplay }: ClinicFooterProps) {
         <div>
           <div className="flex items-center gap-3">
             <img
-              src={logoAsset.url}
+              src={publicAssetUrl(logoAsset.url)}
               alt="Logotipo Clínica Veterinaria El Gato Negro"
               className="h-12 w-12 rounded-full bg-cream object-contain p-0.5"
             />
