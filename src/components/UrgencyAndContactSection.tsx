@@ -1,6 +1,7 @@
 import { AlertTriangle, Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { SocialLinks } from "@/components/SocialLinks";
 import { CLINIC_INFO } from "@/lib/clinic-data";
 import type { GooglePlaceDetails } from "@/lib/google-places.functions";
 
@@ -148,6 +149,13 @@ export function UrgencyAndContactSection({ placeData }: UrgencyAndContactSection
                     Cómo llegar
                   </a>
                 </Button>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4">
+                <span className="font-display text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Síguenos
+                </span>
+                <SocialLinks variant="card" />
               </div>
             </ScrollReveal>
 

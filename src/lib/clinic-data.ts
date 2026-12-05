@@ -20,6 +20,29 @@ export interface TeamMemberSlot {
   bioPlaceholder: string;
 }
 
+export interface ClinicSocialLink {
+  network: "instagram" | "facebook";
+  name: string;
+  handle: string;
+  url: string;
+}
+
+export const INSTAGRAM_LINK: ClinicSocialLink = {
+  network: "instagram",
+  name: "Instagram",
+  handle: "@clinicaveterinariaelgatonegro",
+  url: "https://www.instagram.com/clinicaveterinariaelgatonegro/",
+};
+
+export const FACEBOOK_LINK: ClinicSocialLink = {
+  network: "facebook",
+  name: "Facebook",
+  handle: "Clínica Veterinaria El Gato Negro",
+  url: "https://www.facebook.com/profile.php?id=100088354922699",
+};
+
+export const CLINIC_SOCIAL_LINKS: readonly ClinicSocialLink[] = [INSTAGRAM_LINK, FACEBOOK_LINK];
+
 export const CLINIC_INFO = {
   name: "Clínica Veterinaria El Gato Negro",
   shortName: "El Gato Negro",
@@ -30,6 +53,8 @@ export const CLINIC_INFO = {
   phoneDisplay: "611 500 523",
   phoneHref: "tel:+34611500523",
   whatsappHref: "https://wa.me/34611500523",
+  // Perfiles oficiales facilitados por la clínica
+  socialLinks: CLINIC_SOCIAL_LINKS,
   // Campos editables pendientes de confirmación final por la clínica
   email: "hola@cvelgatonegro.com",
   emailEditableNote: "Correo editable — confirmar dirección oficial de recepción",

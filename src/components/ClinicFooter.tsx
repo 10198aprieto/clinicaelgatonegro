@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { MapPin, Phone } from "lucide-react";
+import { SocialLinks } from "@/components/SocialLinks";
 import logoAsset from "@/assets/logo-gato-negro.png.asset.json";
 import {
   Dialog,
@@ -7,7 +8,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { CLINIC_INFO, LEGAL_TEXTS, type LegalDocKey } from "@/lib/clinic-data";
+import {
+  CLINIC_INFO,
+  INSTAGRAM_LINK,
+  LEGAL_TEXTS,
+  type LegalDocKey,
+} from "@/lib/clinic-data";
 
 interface ClinicFooterProps {
   address: string;
@@ -123,10 +129,20 @@ export function ClinicFooter({ address, phoneDisplay }: ClinicFooterProps) {
               </button>
             </li>
           </ul>
-          <p className="mt-6 text-xs text-forest-foreground/65">
-            Redes sociales: [Añadir enlaces oficiales de Instagram / Facebook cuando estén
-            confirmados].
-          </p>
+          <h3 className="mt-6 font-display text-sm font-semibold uppercase tracking-wider text-forest-foreground/80">
+            Síguenos
+          </h3>
+          <div className="mt-3 flex items-center gap-3">
+            <SocialLinks variant="footer" />
+            <a
+              href={INSTAGRAM_LINK.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-forest-foreground/70 transition-colors hover:text-cream hover:underline"
+            >
+              {INSTAGRAM_LINK.handle}
+            </a>
+          </div>
         </div>
       </div>
 

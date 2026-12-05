@@ -71,6 +71,13 @@ interface LegacyPlacesResponse {
   };
 }
 
+// La web solo muestra valoraciones positivas: 4 y 5 estrellas.
+export const MIN_VISIBLE_REVIEW_RATING = 4;
+
+export function filterVisibleReviews(reviews: GoogleReviewItem[]): GoogleReviewItem[] {
+  return reviews.filter((review) => review.rating >= MIN_VISIBLE_REVIEW_RATING);
+}
+
 function emptyPlaceDetails(errorNote: string): GooglePlaceDetails {
   return {
     placeId: CLINIC_PLACE_ID,
@@ -136,7 +143,7 @@ export async function fetchClinicGooglePlace(apiKey: string | undefined): Promis
         userRatingCount: typeof data.userRatingCount === "number" ? data.userRatingCount : null,
         weekdayDescriptions: data.regularOpeningHours?.weekdayDescriptions ?? [],
         googleMapsUri: data.googleMapsUri ?? DEFAULT_MAPS_URI,
-        reviews,
+        reviews: filterVisibleReviews(reviews),
         status: "live",
         errorNote: null,
       };
@@ -175,7 +182,7 @@ export async function fetchClinicGooglePlace(apiKey: string | undefined): Promis
           userRatingCount: typeof r.user_ratings_total === "number" ? r.user_ratings_total : null,
           weekdayDescriptions: r.opening_hours?.weekday_text ?? [],
           googleMapsUri: r.url ?? DEFAULT_MAPS_URI,
-          reviews,
+          reviews: filterVisibleReviews(reviews),
           status: "live",
           errorNote: null,
         };
