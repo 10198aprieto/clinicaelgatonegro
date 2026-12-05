@@ -16,11 +16,10 @@ import {
 } from "@/lib/clinic-data";
 
 interface ClinicFooterProps {
-  address: string;
   phoneDisplay: string;
 }
 
-export function ClinicFooter({ address, phoneDisplay }: ClinicFooterProps) {
+export function ClinicFooter({ phoneDisplay }: ClinicFooterProps) {
   const [activeLegal, setActiveLegal] = useState<LegalDocKey | null>(null);
   const currentDoc = activeLegal ? LEGAL_TEXTS[activeLegal] : null;
 

@@ -80,13 +80,13 @@ export function AppointmentSection({ preselectedService, phoneDisplay }: Appoint
               <Button asChild size="sm">
                 <a href={CLINIC_INFO.phoneHref}>
                   <Phone className="h-4 w-4" />
-                  Llamar 983 64 01 07
+                  <span>Llamar 983 64 01 07</span>
                 </a>
               </Button>
               <Button asChild variant="outline" size="sm">
                 <a href={CLINIC_INFO.whatsappHref} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="h-4 w-4" />
-                  WhatsApp
+                  <span>WhatsApp</span>
                 </a>
               </Button>
             </div>

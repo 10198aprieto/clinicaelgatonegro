@@ -48,7 +48,6 @@ function ClinicHomePage() {
   const { data: placeData } = useSuspenseQuery(clinicGooglePlaceQueryOptions);
   const [selectedService, setSelectedService] = useState<string | null>(null);
 
-  const address = placeData.formattedAddress ?? CLINIC_INFO.address;
   const phoneDisplay = placeData.nationalPhoneNumber ?? CLINIC_INFO.phoneDisplay;
 
   const structuredData = {
@@ -96,7 +95,7 @@ function ClinicHomePage() {
         <AppointmentSection preselectedService={selectedService} phoneDisplay={phoneDisplay} />
         <UrgencyAndContactSection placeData={placeData} />
       </main>
-      <ClinicFooter address={address} phoneDisplay={phoneDisplay} />
+      <ClinicFooter phoneDisplay={phoneDisplay} />
     </div>
   );
 }

@@ -10,7 +10,6 @@ interface UrgencyAndContactSectionProps {
 }
 
 export function UrgencyAndContactSection({ placeData }: UrgencyAndContactSectionProps) {
-  const address = placeData.formattedAddress ?? CLINIC_INFO.address;
   const phoneDisplay = placeData.nationalPhoneNumber ?? CLINIC_INFO.phoneDisplay;
   const phoneClean = phoneDisplay.replace(/\s+/g, "");
   const phoneHref = phoneClean.startsWith("+") ? `tel:${phoneClean}` : `tel:+34${phoneClean}`;
@@ -48,9 +47,9 @@ export function UrgencyAndContactSection({ placeData }: UrgencyAndContactSection
               size="lg"
               className="transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
             >
-              <a href={phoneHref}>
+              <a href="tel:+34611500523">
                 <Phone className="h-4 w-4" />
-                Consultar urgencia: 611 50 05 23
+                <span>Consultar urgencia: 611 50 05 23</span>
               </a>
             </Button>
           </div>
