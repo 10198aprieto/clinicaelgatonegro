@@ -1,4 +1,4 @@
-import { AlertTriangle, Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
+import { AlertTriangle, Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { SocialLinks } from "@/components/SocialLinks";
@@ -9,6 +9,65 @@ interface UrgencyAndContactSectionProps {
   placeData: GooglePlaceDetails;
 }
 
+export function UrgencySection() {
+  return (
+    <section
+      id="urgencias"
+      aria-labelledby="urgencias-heading"
+      className="bg-forest py-8 text-forest-foreground sm:py-10"
+    >
+      <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex items-start gap-4">
+          <div className="pulse-soft mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-forest-foreground/15">
+            <AlertTriangle className="h-6 w-6 text-cream" />
+          </div>
+          <div className="max-w-2xl">
+            <h2 id="urgencias-heading" className="font-display text-xl font-bold sm:text-2xl">
+              Atención de urgencias veterinarias
+            </h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-forest-foreground/90">
+              {CLINIC_INFO.urgencyNote}
+            </p>
+            <p className="mt-1 text-xs text-forest-foreground/75">
+              Horario y condiciones del servicio de urgencias sujetos a confirmación directa con la
+              clínica.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+          <Button
+            asChild
+            variant="hero"
+            size="lg"
+            className="transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
+          >
+            <a href={CLINIC_INFO.urgencyPhoneHref}>
+              <Phone className="h-4 w-4" />
+              <span>Consultar urgencia: {CLINIC_INFO.urgencyPhoneDisplay}</span>
+            </a>
+          </Button>
+          <Button
+            asChild
+            variant="heroOutline"
+            size="lg"
+            className="transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
+          >
+            <a
+              href={CLINIC_INFO.urgencyWhatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>WhatsApp</span>
+            </a>
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function UrgencyAndContactSection({ placeData }: UrgencyAndContactSectionProps) {
   const phoneDisplay = placeData.nationalPhoneNumber ?? CLINIC_INFO.phoneDisplay;
   const phoneClean = phoneDisplay.replace(/\s+/g, "");
@@ -16,47 +75,7 @@ export function UrgencyAndContactSection({ placeData }: UrgencyAndContactSection
   const hours = placeData.weekdayDescriptions;
 
   return (
-    <>
-      <section aria-labelledby="urgencias-heading" className="bg-forest py-12 text-forest-foreground">
-        <ScrollReveal
-          direction="scale"
-          className="mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between"
-        >
-          <div className="flex items-start gap-4">
-            <div className="pulse-soft mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-forest-foreground/15">
-              <AlertTriangle className="h-6 w-6 text-cream" />
-            </div>
-            <div className="max-w-2xl">
-              <h2 id="urgencias-heading" className="font-display text-2xl font-bold">
-                Atención de urgencias veterinarias
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-forest-foreground/90">
-                {CLINIC_INFO.urgencyNote}
-              </p>
-              <p className="mt-1.5 text-xs text-forest-foreground/75">
-                Horario y condiciones del servicio de urgencias sujetos a confirmación directa con la
-                clínica.
-              </p>
-            </div>
-          </div>
-
-          <div className="shrink-0">
-            <Button
-              asChild
-              variant="hero"
-              size="lg"
-              className="transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
-            >
-              <a href="tel:+34611500523">
-                <Phone className="h-4 w-4" />
-                <span>Consultar urgencia: 611 50 05 23</span>
-              </a>
-            </Button>
-          </div>
-        </ScrollReveal>
-      </section>
-
-      <section id="contacto" className="bg-sage-soft/65 py-16 sm:py-24">
+    <section id="contacto" className="bg-sage-soft/65 py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <ScrollReveal className="max-w-2xl">
             <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -174,6 +193,5 @@ export function UrgencyAndContactSection({ placeData }: UrgencyAndContactSection
           </div>
         </div>
       </section>
-    </>
   );
 }

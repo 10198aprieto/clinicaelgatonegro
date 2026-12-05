@@ -8,7 +8,7 @@ import { ClinicHeader } from "@/components/ClinicHeader";
 import { GoogleReviewsSection } from "@/components/GoogleReviewsSection";
 import { HeroSection } from "@/components/HeroSection";
 import { ServicesSection } from "@/components/ServicesSection";
-import { UrgencyAndContactSection } from "@/components/UrgencyAndContactSection";
+import { UrgencyAndContactSection, UrgencySection } from "@/components/UrgencyAndContactSection";
 import { CLINIC_INFO } from "@/lib/clinic-data";
 import { getClinicGooglePlace } from "@/lib/google-places.functions";
 
@@ -87,7 +87,8 @@ function ClinicHomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <ClinicHeader />
-      <main>
+      <main className="overflow-x-clip">
+        <UrgencySection />
         <HeroSection />
         <AboutSection />
         <ServicesSection onSelectService={handleSelectService} />

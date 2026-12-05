@@ -42,16 +42,20 @@ export const CLINIC_INFO = {
   placeId: "ChIJ4ZzS2LZtRw0RdaYBRE6BbQ0",
   // Datos confirmados en la fachada y ficha pública de la clínica
   address: "C. de Hernando de Soto, 13, 47195 Arroyo de la Encomienda, Valladolid",
-  phoneDisplay: "611 500 523",
-  phoneHref: "tel:+34611500523",
-  whatsappHref: "https://wa.me/34611500523",
+  phoneDisplay: "983 64 01 07",
+  phoneHref: "tel:+34983640107",
+  // Teléfono móvil y WhatsApp EXCLUSIVOS para urgencias veterinarias
+  urgencyPhoneDisplay: "611 50 05 23",
+  urgencyPhoneHref: "tel:+34611500523",
+  urgencyWhatsappHref:
+    "https://api.whatsapp.com/send/?phone=34611500523&text=Hola,+contacto+con+vosotros+a+trav%C3%A9s+de+la+web+de+Cl%C3%ADnica+Veterinaria+El+Gato+Negro+por+una+urgencia+veterinaria.%0A%0AMi+mascota+necesita+atenci%C3%B3n.+%C2%BFPodr%C3%ADais+indicarme+c%C3%B3mo+proceder?%0A%0AMuchas+gracias.",
   // Perfiles oficiales facilitados por la clínica
   socialLinks: CLINIC_SOCIAL_LINKS,
   // Campos editables pendientes de confirmación final por la clínica
   email: "hola@cvelgatonegro.com",
   emailEditableNote: "Correo editable — confirmar dirección oficial de recepción",
   urgencyNote:
-    "Antes de desplazarte por una urgencia, llama a la clínica para confirmar disponibilidad y condiciones del servicio.",
+    "El teléfono móvil 611 50 05 23 y su WhatsApp son solo para urgencias veterinarias. Antes de desplazarte, contacta para confirmar disponibilidad.",
   mapsDirectionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=Cl%C3%ADnica+Veterinaria+El+Gato+Negro,+C.+de+Hernando+de+Soto,+13,+47195+Arroyo+de+la+Encomienda,+Valladolid&destination_place_id=ChIJ4ZzS2LZtRw0RdaYBRE6BbQ0",
   mapsEmbedUrl:
@@ -146,7 +150,7 @@ export const LEGAL_TEXTS: Record<LegalDocKey, { title: string; paragraphs: strin
   aviso: {
     title: "Aviso legal",
     paragraphs: [
-      "Titular: Clínica Veterinaria El Gato Negro · C. de Hernando de Soto, 13, 47195 Arroyo de la Encomienda, Valladolid · Teléfono: 611 500 523. [Añadir razón social y número de colegiado/registro sanitario definitivo].",
+      "Titular: Clínica Veterinaria El Gato Negro · C. de Hernando de Soto, 13, 47195 Arroyo de la Encomienda, Valladolid · Teléfono: 983 64 01 07. [Añadir razón social y número de colegiado/registro sanitario definitivo].",
       "Los contenidos informativos de esta web tienen carácter orientativo y en ningún caso sustituyen la valoración presencial de un profesional veterinario.",
     ],
   },

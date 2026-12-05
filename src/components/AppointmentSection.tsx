@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CalendarCheck, CheckCircle2, MessageCircle, Phone } from "lucide-react";
+import { CalendarCheck, CheckCircle2, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -74,19 +74,13 @@ export function AppointmentSection({ preselectedService, phoneDisplay }: Appoint
               ¿Prefieres hablar directamente con la clínica?
             </p>
             <p className="text-sm text-muted-foreground">
-              Puedes llamarnos o escribirnos para consultar disponibilidad inmediata.
+              Puedes llamarnos para consultar disponibilidad inmediata.
             </p>
             <div className="flex flex-wrap gap-2.5 pt-2">
               <Button asChild size="sm">
                 <a href={CLINIC_INFO.phoneHref}>
                   <Phone className="h-4 w-4" />
                   <span>Llamar 983 64 01 07</span>
-                </a>
-              </Button>
-              <Button asChild variant="outline" size="sm">
-                <a href={CLINIC_INFO.whatsappHref} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="h-4 w-4" />
-                  <span>WhatsApp</span>
                 </a>
               </Button>
             </div>
@@ -150,7 +144,7 @@ export function AppointmentSection({ preselectedService, phoneDisplay }: Appoint
                   type="tel"
                   value={values.phone}
                   onChange={(e) => setValues((v) => ({ ...v, phone: e.target.value }))}
-                  placeholder="Ej. 611 500 523"
+                  placeholder="Ej. 600 123 456"
                 />
                 {errors.phone && <p className="text-xs text-destructive">{errors.phone}</p>}
               </div>
